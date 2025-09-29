@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>États du Processus</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script><style>
+        body {width: 1280px; min-height: 720px; overflow: hidden; font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;}
+        .slide {
+            width: 1280px;
+            min-height: 720px;
+            position: relative;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ed 100%);
+            
+        }
+        .header {
+            background-color: #2c7a7b;
+            color: white;
+            padding: 20px 40px;
+        }
+        .content {
+            padding: 20px 40px;
+        }
+        .state-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            height: 100%;
+            transition: transform 0.3s ease;
+        }
+        .state-card:hover {
+            transform: translateY(-5px);
+        }
+        .state-header {
+            padding: 15px;
+            color: white;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+        .state-cancelled {
+            background-color: #ef4444;
+        }
+        .state-completed {
+            background-color: #22c55e;
+        }
+        .state-in-progress {
+            background-color: #3b82f6;
+        }
+        .state-suspended {
+            background-color: #f59e0b;
+        }
+        .process-flow {
+            height: 100px;
+            margin: 20px 0;
+        }
+    
+html {
+    overflow: hidden;
+}</style>
+</head>
+<body>
+<div class="slide" style=" overflow: hidden;">
+<!-- Header -->
+<div class="header flex justify-between items-center">
+<h1 class="text-3xl font-bold">États du Processus</h1>
+<div class="text-sm">Outil de Gestion de Processus</div>
+</div>
+<!-- Main Content -->
+<div class="content">
+<!-- Introduction -->
+<div class="mb-4">
+<p class="text-gray-700">Le système de gestion des processus intègre un mécanisme clair et simple pour suivre l&#39;avancement de chaque processus. L&#39;opérateur peut mettre à jour le statut d&#39;un processus directement depuis la fiche principale.</p>
+</div>
+<!-- Process States Grid -->
+<div class="grid grid-cols-4 gap-6 mb-4">
+<!-- Cancelled State -->
+<div class="state-card flex flex-col">
+<div class="state-header state-cancelled flex items-center">
+<i class="fas fa-times-circle text-2xl mr-3"></i>
+<h3 class="text-xl font-bold">Annulé</h3>
+</div>
+<div class="p-4 flex-grow">
+<div class="flex justify-center mb-4">
+<div class="w-16 h-16 rounded-full bg-red-100 flex items-center justify-center">
+<i class="fas fa-ban text-red-500 text-3xl"></i>
+</div>
+</div>
+<p class="text-gray-600">Indique que le processus a été interrompu et ne sera pas poursuivi.</p>
+</div>
+</div>
+<!-- Completed State -->
+<div class="state-card flex flex-col">
+<div class="state-header state-completed flex items-center">
+<i class="fas fa-check-circle text-2xl mr-3"></i>
+<h3 class="text-xl font-bold">Conclu</h3>
+</div>
+<div class="p-4 flex-grow">
+<div class="flex justify-center mb-4">
+<div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center">
+<i class="fas fa-clipboard-check text-green-500 text-3xl"></i>
+</div>
+</div>
+<p class="text-gray-600">Signifie que toutes les étapes du processus ont été complétées avec succès.</p>
+</div>
+</div>
+<!-- In Progress State -->
+<div class="state-card flex flex-col">
+<div class="state-header state-in-progress flex items-center">
+<i class="fas fa-spinner text-2xl mr-3"></i>
+<h3 class="text-xl font-bold">En cours</h3>
+</div>
+<div class="p-4 flex-grow">
+<div class="flex justify-center mb-4">
+<div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center">
+<i class="fas fa-play text-blue-500 text-3xl"></i>
+</div>
+</div>
+<p class="text-gray-600">Le processus est actuellement actif et en phase d&#39;exécution.</p>
+</div>
+</div>
+<!-- Suspended State -->
+<div class="state-card flex flex-col">
+<div class="state-header state-suspended flex items-center">
+<i class="fas fa-pause-circle text-2xl mr-3"></i>
+<h3 class="text-xl font-bold">Suspendu</h3>
+</div>
+<div class="p-4 flex-grow">
+<div class="flex justify-center mb-4">
+<div class="w-16 h-16 rounded-full bg-yellow-100 flex items-center justify-center">
+<i class="fas fa-pause text-yellow-500 text-3xl"></i>
+</div>
+</div>
+<p class="text-gray-600">Le processus est temporairement mis en pause et peut être repris ultérieurement.</p>
+</div>
+</div>
+</div>
+<!-- Process Flow Visualization -->
+<div class="process-flow" id="process-flow"></div>
+<!-- Additional Information -->
+<div class="bg-gray-100 p-4 rounded-lg border-l-4 border-blue-500">
+<h3 class="text-lg font-bold text-gray-700 mb-2">Suivi des Processus</h3>
+<p class="text-gray-600">La gestion des états de processus permet une visibilité immédiate sur l&#39;état de chaque tâche, facilitant ainsi la planification et la supervision du travail en cours.</p>
+</div>
+</div>
+<!-- Footer -->
+<div class="absolute bottom-0 left-0 right-0 bg-gray-100 p-3 flex justify-between items-center">
+<div class="text-sm text-gray-500">Outil de Gestion de Processus</div>
+<div class="text-sm text-gray-500">Page 7 de 9</div>
+</div>
+</div>
+<script>
+        // Simple D3.js visualization for process flow
+        document.addEventListener('DOMContentLoaded', function() {
+            const svg = d3.select("#process-flow")
+                .append("svg")
+                .attr("width", "100%")
+                .attr("height", "100%");
+            
+            // Define the arrow marker
+            svg.append("defs").append("marker")
+                .attr("id", "arrowhead")
+                .attr("viewBox", "0 -5 10 10")
+                .attr("refX", 8)
+                .attr("refY", 0)
+                .attr("orient", "auto")
+                .attr("markerWidth", 6)
+                .attr("markerHeight", 6)
+                .append("path")
+                .attr("d", "M0,-5L10,0L0,5")
+                .attr("fill", "#64748b");
+            
+            // Draw the flow line
+            svg.append("line")
+                .attr("x1", 150)
+                .attr("y1", 50)
+                .attr("x2", 1130)
+                .attr("y2", 50)
+                .attr("stroke", "#64748b")
+                .attr("stroke-width", 3)
+                .attr("marker-end", "url(#arrowhead)");
+            
+            // Define the process states positions
+            const states = [
+                {name: "Annulé", x: 150, color: "#ef4444"},
+                {name: "En cours", x: 400, color: "#3b82f6"},
+                {name: "Suspendu", x: 700, color: "#f59e0b"},
+                {name: "Conclu", x: 1130, color: "#22c55e"}
+            ];
+            
+            // Add circles for each state
+            svg.selectAll("circle")
+                .data(states)
+                .enter()
+                .append("circle")
+                .attr("cx", d => d.x)
+                .attr("cy", 50)
+                .attr("r", 15)
+                .attr("fill", d => d.color);
+            
+            // Add labels for each state
+            svg.selectAll("text")
+                .data(states)
+                .enter()
+                .append("text")
+                .attr("x", d => d.x)
+                .attr("y", 85)
+                .attr("text-anchor", "middle")
+                .attr("fill", "#1f2937")
+                .attr("font-size", "14px")
+                .attr("font-weight", "bold")
+                .text(d => d.name);
+        });
+    </script>
+
+</body></html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html><html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Historique des Observations</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script><style>
+        body {width: 1280px; min-height: 720px; overflow: hidden; font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;}
+        .slide {
+            width: 1280px;
+            min-height: 720px;
+            position: relative;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ed 100%);
+            
+        }
+        .header {
+            background-color: #2c7a7b;
+            color: white;
+            padding: 20px 40px;
+        }
+        .content {
+            padding: 20px 40px;
+        }
+        .feature-box {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .table-header {
+            background-color: #2c7a7b;
+            color: white;
+        }
+        .table-row:nth-child(even) {
+            background-color: #f0f9ff;
+        }
+        .table-row:nth-child(odd) {
+            background-color: white;
+        }
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .benefit-icon {
+            background-color: #f0f9ff;
+            color: #ff7e00;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+    
+html {
+    overflow: hidden;
+}</style>
+</head>
+<body>
+<div class="slide" style=" overflow: hidden;">
+<!-- Header -->
+<div class="header flex justify-between items-center">
+<h1 class="text-3xl font-bold">Historique des Observations</h1>
+<div class="text-sm">Outil de Gestion de Processus</div>
+</div>
+<!-- Main Content -->
+<div class="content grid grid-cols-12 gap-6">
+<!-- Left Column - Explanation -->
+<div class="col-span-5">
+<div class="mb-5">
+<h2 class="text-2xl font-bold text-gray-700 mb-3">Fonctionnalité</h2>
+<p class="text-gray-600">
+                        Pour assurer une traçabilité complète et faciliter la collaboration, la fiche de tâche intègre une table dédiée à l&#39;historique des observations. Cette fonctionnalité permet aux opérateurs d&#39;enregistrer toutes les interactions, mises à jour ou commentaires relatifs au processus.
+                    </p>
+</div>
+<div class="feature-box p-5">
+<h3 class="text-xl font-semibold text-gray-700 mb-3">Champs de l&#39;historique</h3>
+<div class="benefit-item">
+<div class="benefit-icon">
+<i class="fas fa-calendar-alt"></i>
+</div>
+<div>
+<p class="font-semibold">Date et Heure</p>
+<p class="text-sm text-gray-500">Horodatage précis de l&#39;observation</p>
+</div>
+</div>
+<div class="benefit-item">
+<div class="benefit-icon">
+<i class="fas fa-user"></i>
+</div>
+<div>
+<p class="font-semibold">Auteur</p>
+<p class="text-sm text-gray-500">Nom de l&#39;opérateur ayant enregistré l&#39;observation</p>
+</div>
+</div>
+<div class="benefit-item">
+<div class="benefit-icon">
+<i class="fas fa-comment-alt"></i>
+</div>
+<div>
+<p class="font-semibold">Observation</p>
+<p class="text-sm text-gray-500">Contenu détaillé du commentaire ou de la mise à jour</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column - Table Visualization -->
+<div class="col-span-7">
+<div class="feature-box p-5 h-full">
+<h3 class="text-xl font-semibold text-gray-700 mb-4">Exemple d&#39;historique des observations</h3>
+<div class="overflow-hidden rounded-lg border border-gray-200">
+<table class="w-full border-collapse">
+<thead>
+<tr class="table-header">
+<th class="py-3 px-4 text-left">Date et Heure</th>
+<th class="py-3 px-4 text-left">Auteur</th>
+<th class="py-3 px-4 text-left">Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="table-row">
+<td class="py-3 px-4 border-t border-gray-200">2024-03-10 10:30:00</td>
+<td class="py-3 px-4 border-t border-gray-200">Jean Dupont</td>
+<td class="py-3 px-4 border-t border-gray-200">Contact initial avec le client pour clarification des exigences.</td>
+</tr>
+<tr class="table-row">
+<td class="py-3 px-4 border-t border-gray-200">2024-03-12 14:15:00</td>
+<td class="py-3 px-4 border-t border-gray-200">Marie Curie</td>
+<td class="py-3 px-4 border-t border-gray-200">Réception des documents complémentaires du client.</td>
+</tr>
+<tr class="table-row">
+<td class="py-3 px-4 border-t border-gray-200">2024-03-15 09:00:00</td>
+<td class="py-3 px-4 border-t border-gray-200">Jean Dupont</td>
+<td class="py-3 px-4 border-t border-gray-200">Début de l&#39;analyse préliminaire du dossier.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-5">
+<h3 class="text-xl font-semibold text-gray-700 mb-3">Avantages</h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex items-start">
+<i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+<p class="text-sm">Traçabilité complète des interactions</p>
+</div>
+<div class="flex items-start">
+<i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+<p class="text-sm">Documentations des décisions et mises à jour</p>
+</div>
+<div class="flex items-start">
+<i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+<p class="text-sm">Collaboration facilitée entre opérateurs</p>
+</div>
+<div class="flex items-start">
+<i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+<p class="text-sm">Auditing et vérification des actions</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="absolute bottom-0 left-0 right-0 bg-gray-100 p-3 flex justify-between items-center">
+<div class="text-sm text-gray-500">Outil de Gestion de Processus</div>
+<div class="text-sm text-gray-500">Page 5 de 9</div>
+</div>
+</div>
+
+</body></html>

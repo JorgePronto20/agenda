@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fiche de Tâche</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script><style>
+        body {width: 1280px; min-height: 816px; overflow: hidden; font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;}
+        .slide {
+            width: 1280px;
+            min-height: 816px;
+            position: relative;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ed 100%);
+            
+        }
+        .header {
+            background-color: #2c7a7b;
+            color: white;
+            padding: 20px 40px;
+        }
+        .task-sheet {
+            background-color: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .task-sheet-header {
+            background-color: #f0f9ff;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .field-item {
+            border-left: 3px solid #2c7a7b;
+            transition: all 0.3s ease;
+        }
+        .field-item:hover {
+            background-color: #f0f9ff;
+            transform: translateX(5px);
+        }
+        .btn-save {
+            background-color: #2c7a7b;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        .btn-cancel {
+            background-color: #f8fafc;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+        }
+    
+html {
+    overflow: hidden;
+}</style>
+</head>
+<body>
+<div class="slide" style=" overflow: hidden;">
+<!-- Header -->
+<div class="header flex justify-between items-center">
+<h1 class="text-3xl font-bold">Fiche de Tâche</h1>
+<div class="text-sm">Outil de Gestion de Processus</div>
+</div>
+<!-- Main Content -->
+<div class="p-8">
+<!-- Introduction -->
+<div class="mb-6">
+<p class="text-gray-600">
+                    La fiche de tâche est l&#39;interface où les opérateurs peuvent consulter et gérer les détails d&#39;un processus spécifique. Elle est conçue pour présenter toutes les informations pertinentes de manière organisée et efficace.
+                </p>
+</div>
+<!-- Task Sheet Visualization -->
+<div class="task-sheet p-6">
+<div class="task-sheet-header p-4 mb-4">
+<div class="flex justify-between items-center">
+<div class="flex items-center">
+<i class="fas fa-clipboard-list text-2xl text-green-600 mr-3"></i>
+<h2 class="text-xl font-bold text-gray-700">Ficha de Tarefa</h2>
+</div>
+<div class="text-sm text-gray-500">nº77</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Left Column -->
+<div>
+<div class="field-item p-3 mb-4 bg-white rounded">
+<div class="flex items-center mb-2">
+<div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center mr-3">
+<i class="fas fa-hashtag text-gray-500"></i>
+</div>
+<div>
+<p class="text-sm text-gray-500">Numéro de Processus</p>
+<p class="font-semibold text-gray-700">Identifiant unique</p>
+</div>
+</div>
+</div>
+<div class="field-item p-3 mb-4 bg-white rounded">
+<div class="flex items-center mb-2">
+<div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center mr-3">
+<i class="fas fa-heading text-gray-500"></i>
+</div>
+<div>
+<p class="text-sm text-gray-500">Titre du Processus</p>
+<p class="font-semibold text-gray-700">Nom descriptif</p>
+</div>
+</div>
+</div>
+<div class="field-item p-3 mb-4 bg-white rounded">
+<div class="flex items-center mb-2">
+<div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center mr-3">
+<i class="fas fa-calendar-alt text-gray-500"></i>
+</div>
+<div>
+<p class="text-sm text-gray-500">Date d&#39;Ouverture</p>
+<p class="font-semibold text-gray-700">Date d&#39;initiation</p>
+</div>
+</div>
+</div>
+<div class="field-item p-3 mb-4 bg-white rounded">
+<div class="flex items-center mb-2">
+<div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center mr-3">
+<i class="fas fa-user text-gray-500"></i>
+</div>
+<div>
+<p class="text-sm text-gray-500">Demandeur</p>
+<p class="font-semibold text-gray-700">Nom de la personne/entité</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column -->
+<div>
+<div class="field-item p-3 mb-4 bg-white rounded">
+<div class="flex items-start mb-2">
+<div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center mr-3 mt-1">
+<i class="fas fa-align-left text-gray-500"></i>
+</div>
+<div>
+<p class="text-sm text-gray-500">Description Détaillée</p>
+<p class="font-semibold text-gray-700">Informations complémentaires</p>
+</div>
+</div>
+</div>
+<div class="field-item p-3 mb-4 bg-white rounded">
+<div class="flex items-center mb-2">
+<div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center mr-3">
+<i class="fas fa-flag text-gray-500"></i>
+</div>
+<div>
+<p class="text-sm text-gray-500">État Actuel</p>
+<p class="font-semibold text-gray-700">Statut du processus</p>
+</div>
+</div>
+</div>
+<div class="field-item p-3 mb-4 bg-white rounded">
+<div class="flex items-center mb-2">
+<div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center mr-3">
+<i class="fas fa-sync-alt text-gray-500"></i>
+</div>
+<div>
+<p class="text-sm text-gray-500">Date de Dernière Modification</p>
+<p class="font-semibold text-gray-700">Date de la dernière mise à jour</p>
+</div>
+</div>
+</div>
+<div class="field-item p-3 mb-4 bg-white rounded">
+<div class="flex items-center mb-2">
+<div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center mr-3">
+<i class="fas fa-user-tie text-gray-500"></i>
+</div>
+<div>
+<p class="text-sm text-gray-500">Responsable</p>
+<p class="font-semibold text-gray-700">Opérateur/équipe assignée</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex justify-center mt-6 space-x-4">
+<button class="btn-save px-4 py-2">
+<i class="fas fa-save mr-2"></i> Enregistrer
+                        </button>
+<button class="btn-cancel px-4 py-2">
+<i class="fas fa-times mr-2"></i> Annuler
+                        </button>
+</div>
+</div>
+<!-- Additional Information -->
+<div class="mt-4 text-sm text-gray-500 flex items-center">
+<i class="fas fa-info-circle mr-2 text-blue-500"></i>
+<span>La fiche de tâche s&#39;inspire de l&#39;annexe &#34;ficha de tarefa nº77&#34; et vise à offrir une vue complète et organisée des données du processus.</span>
+</div>
+</div>
+<!-- Footer -->
+<div class="absolute bottom-0 left-0 right-0 bg-gray-100 p-3 flex justify-between items-center">
+<div class="text-sm text-gray-500">Outil de Gestion de Processus</div>
+<div class="text-sm text-gray-500">Page 4 de 9</div>
+</div>
+</div>
+
+</body></html>

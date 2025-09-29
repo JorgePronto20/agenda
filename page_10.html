@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="pt"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Funcionalidade de Agenda Integrada</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+    body {
+        width: 1280px; 
+        height: 720px; 
+        overflow: hidden; 
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+    .slide {
+        width: 1280px;
+        height: 720px;
+        position: relative;
+        background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ed 100%);
+    }
+    .header {
+        background-color: #2c7a7b;
+        color: white;
+        padding: 20px 40px;
+    }
+    .content {
+        padding: 20px 40px;
+    }
+    .calendar-block {
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .calendar-day {
+        border: 1px solid #e2e8f0;
+        min-height: 100px;
+        transition: background-color 0.3s ease;
+    }
+    .calendar-day:hover {
+        background-color: #f0f9ff;
+    }
+    .calendar-event {
+        background-color: #c6f6d5;
+        border-left: 3px solid #48bb78;
+        padding: 5px 8px;
+        border-radius: 4px;
+        margin-bottom: 5px;
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+    }
+    .calendar-event:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .priority-high {
+        background-color: #fed7d7;
+        border-left-color: #f56565;
+    }
+    .priority-medium {
+        background-color: #feebc8;
+        border-left-color: #ed8936;
+    }
+    .feature-box {
+        border-left: 4px solid #4299e1;
+        background-color: white;
+        transition: transform 0.3s ease;
+    }
+    .feature-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+</style>
+</head>
+<body>
+<div class="slide">
+    <!-- Header -->
+    <div class="header flex justify-between items-center">
+        <h1 class="text-3xl font-bold">Funcionalidade de Agenda Integrada</h1>
+        <div class="text-sm">Aplicação Web de Gestão de Processos e Agenda</div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="content grid grid-cols-12 gap-6">
+        <!-- Left Column - Calendar Preview -->
+        <div class="col-span-7">
+            <h2 class="text-2xl font-bold text-gray-700 mb-4">Visualização da Agenda</h2>
+            
+            <!-- Calendar Header -->
+            <div class="calendar-block">
+                <div class="bg-gray-100 p-4 rounded-t-lg flex justify-between items-center">
+                    <div class="flex items-center">
+                        <button class="p-2 rounded-full hover:bg-gray-200 mr-1"><i class="fas fa-chevron-left"></i></button>
+                        <button class="p-2 rounded-full hover:bg-gray-200 mr-3"><i class="fas fa-chevron-right"></i></button>
+                        <h3 class="text-xl font-semibold text-gray-700">Outubro 2025</h3>
+                    </div>
+                    <div class="flex">
+                        <button class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm flex items-center">
+                            <i class="fas fa-plus mr-1"></i> Novo Evento
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Calendar Days Header -->
+                <div class="grid grid-cols-7 text-center font-semibold text-gray-500 border-b border-gray-200 bg-gray-50">
+                    <div class="py-2">Dom</div>
+                    <div class="py-2">Seg</div>
+                    <div class="py-2">Ter</div>
+                    <div class="py-2">Qua</div>
+                    <div class="py-2">Qui</div>
+                    <div class="py-2">Sex</div>
+                    <div class="py-2">Sáb</div>
+                </div>
+                
+                <!-- Calendar Grid (First week) -->
+                <div class="grid grid-cols-7">
+                    <div class="calendar-day p-2 text-gray-400 text-right">30</div>
+                    <div class="calendar-day p-2 text-right">1</div>
+                    <div class="calendar-day p-2 text-right">2</div>
+                    <div class="calendar-day p-2 text-right">3
+                        <div class="calendar-event">09:00 - Revisão Processo #42</div>
+                    </div>
+                    <div class="calendar-day p-2 text-right">4</div>
+                    <div class="calendar-day p-2 text-right">5
+                        <div class="calendar-event priority-high">14:00 - Prazo Processo #28</div>
+                    </div>
+                    <div class="calendar-day p-2 text-right">6</div>
+                </div>
+                
+                <!-- Calendar Grid (Second week) -->
+                <div class="grid grid-cols-7">
+                    <div class="calendar-day p-2 text-right">7</div>
+                    <div class="calendar-day p-2 text-right bg-blue-50 border-blue-200 border-2">8
+                        <div class="calendar-event priority-medium">10:30 - Reunião Processo #35</div>
+                        <div class="calendar-event">15:00 - Atualizar status</div>
+                    </div>
+                    <div class="calendar-day p-2 text-right">9</div>
+                    <div class="calendar-day p-2 text-right">10</div>
+                    <div class="calendar-day p-2 text-right">11
+                        <div class="calendar-event">13:00 - Enviar orçamentos</div>
+                    </div>
+                    <div class="calendar-day p-2 text-right">12</div>
+                    <div class="calendar-day p-2 text-right">13</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Column - Features -->
+        <div class="col-span-5">
+            <h2 class="text-2xl font-bold text-gray-700 mb-4">Recursos da Agenda</h2>
+            
+            <div class="space-y-4">
+                <div class="feature-box p-4 rounded">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-link text-xl text-blue-500 mr-3"></i>
+                        <h3 class="text-lg font-semibold">Vinculação com Processos</h3>
+                    </div>
+                    <p class="text-sm text-gray-600">
+                        Cada evento na agenda pode ser vinculado a um processo específico, facilitando o acompanhamento.
+                    </p>
+                </div>
+                
+                <div class="feature-box p-4 rounded">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-bell text-xl text-blue-500 mr-3"></i>
+                        <h3 class="text-lg font-semibold">Notificações e Lembretes</h3>
+                    </div>
+                    <p class="text-sm text-gray-600">
+                        Configure alertas para prazos e compromissos importantes, evitando atrasos nos processos.
+                    </p>
+                </div>
+                
+                <div class="feature-box p-4 rounded">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-user-check text-xl text-blue-500 mr-3"></i>
+                        <h3 class="text-lg font-semibold">Atribuição de Responsáveis</h3>
+                    </div>
+                    <p class="text-sm text-gray-600">
+                        Designe responsáveis para cada evento e compartilhe a agenda entre os membros da equipe.
+                    </p>
+                </div>
+                
+                <div class="feature-box p-4 rounded">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-filter text-xl text-blue-500 mr-3"></i>
+                        <h3 class="text-lg font-semibold">Filtros e Visualizações</h3>
+                    </div>
+                    <p class="text-sm text-gray-600">
+                        Visualize a agenda por dia, semana ou mês, e aplique filtros por tipo de processo ou prioridade.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="absolute bottom-0 left-0 right-0 bg-gray-100 p-3 flex justify-between items-center">
+        <div class="text-sm text-gray-500">Aplicação Web de Gestão de Processos e Agenda</div>
+        <div class="text-sm text-gray-500">Página 9 de 10</div>
+    </div>
+</div>
+
+</body></html>

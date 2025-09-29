@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestion des Annexes</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script><style>
+        body {width: 1280px; min-height: 735px; overflow: hidden; font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;}
+        .slide {
+            width: 1280px;
+            min-height: 735px;
+            position: relative;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ed 100%);
+            
+        }
+        .header {
+            background-color: #2c7a7b;
+            color: white;
+            padding: 20px 40px;
+        }
+        .content {
+            padding: 20px 40px;
+        }
+        .document-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        .document-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        .icon-container {
+            height: 80px;
+            width: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+        }
+        .card-budget {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        .card-report {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        .card auxiliary {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+        .feature-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .feature-list li i {
+            margin-right: 10px;
+            color: #2c7a7b;
+        }
+    
+html {
+    overflow: hidden;
+}</style>
+</head>
+<body>
+<div class="slide" style=" overflow: hidden;">
+<!-- Header -->
+<div class="header flex justify-between items-center">
+<h1 class="text-3xl font-bold">Gestion des Annexes</h1>
+<div class="text-sm">Outil de Gestion de Processus</div>
+</div>
+<!-- Main Content -->
+<div class="content">
+<!-- Introduction -->
+<div class="mb-6">
+<p class="text-gray-700 text-lg">
+                    La gestion des pièces jointes est une composante essentielle de la fiche de tâche, permettant d&#39;associer des documents pertinents à chaque processus. Le système prend en charge trois types spécifiques d&#39;annexes, organisés pour faciliter la consultation et le téléchargement.
+                </p>
+</div>
+<!-- Document Types Grid -->
+<div class="grid grid-cols-3 gap-8 mb-8">
+<!-- Budget Document -->
+<div class="document-card p-6">
+<div class="icon-container card-budget">
+<i class="fas fa-file-invoice-dollar text-4xl"></i>
+</div>
+<h3 class="text-xl font-bold text-center mb-3">Orçamentos (Devis)</h3>
+<p class="text-gray-600 text-center mb-4">
+                        Documents financiers détaillant les coûts estimés ou les propositions de prix pour le processus.
+                    </p>
+<div class="bg-gray-100 p-3 rounded-lg">
+<p class="text-sm text-gray-700">
+<i class="fas fa-check-circle text-green-600 mr-2"></i>
+                            Structure standardisée pour les propositions commerciales
+                        </p>
+</div>
+</div>
+<!-- Report Document -->
+<div class="document-card p-6">
+<div class="icon-container card-report">
+<i class="fas fa-file-alt text-4xl"></i>
+</div>
+<h3 class="text-xl font-bold text-center mb-3">Relatórios (Rapports)</h3>
+<p class="text-gray-600 text-center mb-4">
+                        Documents de synthèse, analyses ou comptes rendus d&#39;activités liés au processus.
+                    </p>
+<div class="bg-gray-100 p-3 rounded-lg">
+<p class="text-sm text-gray-700">
+<i class="fas fa-check-circle text-green-600 mr-2"></i>
+                            Format libre pour les analyses et synthèses écrites
+                        </p>
+</div>
+</div>
+<!-- Auxiliary Document -->
+<div class="document-card p-6">
+<div class="icon-container card-auxiliary">
+<i class="fas fa-file-signature text-4xl"></i>
+</div>
+<h3 class="text-xl font-bold text-center mb-3">Docs Auxiliares</h3>
+<p class="text-gray-600 text-center mb-4">
+                        Tout autre document pertinent qui soutient le processus, tel que des spécifications techniques, des correspondances ou des preuves.
+                    </p>
+<div class="bg-gray-100 p-3 rounded-lg">
+<p class="text-sm text-gray-700">
+<i class="fas fa-check-circle text-green-600 mr-2"></i>
+                            Catégorie pour documents divers mais importants
+                        </p>
+</div>
+</div>
+</div>
+<!-- Additional Features -->
+<div class="bg-white p-5 rounded-lg shadow-sm">
+<h3 class="text-xl font-bold text-gray-700 mb-3">Fonctionnalités de Gestion des Annexes</h3>
+<div class="grid grid-cols-2 gap-4">
+<ul class="feature-list">
+<li>
+<i class="fas fa-upload"></i>
+<span>Téléchargement facile des documents dans le système</span>
+</li>
+<li>
+<i class="fas fa-layer-group"></i>
+<span>Organisation claire par type d&#39;annexe</span>
+</li>
+</ul>
+<ul class="feature-list">
+<li>
+<i class="fas fa-search"></i>
+<span>Recherche rapide des documents associés</span>
+</li>
+<li>
+<i class="fas fa-download"></i>
+<span>Téléchargement direct depuis la fiche de tâche</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="absolute bottom-0 left-0 right-0 bg-gray-100 p-3 flex justify-between items-center">
+<div class="text-sm text-gray-500">Outil de Gestion de Processus</div>
+<div class="text-sm text-gray-500">Page 6 de 9</div>
+</div>
+</div>
+
+</body></html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Page d&#39;Ouverture de Processus</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script><style>
+        body {width: 1280px; min-height: 720px; overflow: hidden; font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;}
+        .slide {
+            width: 1280px;
+            min-height: 720px;
+            position: relative;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ed 100%);
+            
+        }
+        .header {
+            background-color: #2c7a7b;
+            color: white;
+            padding: 20px 40px;
+        }
+        .content {
+            padding: 20px 40px;
+        }
+        .form-field {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .form-field:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        .field-icon {
+            color: #2c7a7b;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: #f0f9ff;
+        }
+        .optional-badge {
+            background-color: #ff7e00;
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+    
+html {
+    overflow: hidden;
+}</style>
+</head>
+<body>
+<div class="slide" style=" overflow: hidden;">
+<!-- Header -->
+<div class="header flex justify-between items-center">
+<h1 class="text-3xl font-bold">Page d&#39;Ouverture de Processus</h1>
+<div class="text-sm">Outil de Gestion de Processus</div>
+</div>
+<!-- Main Content -->
+<div class="content">
+<!-- Introduction -->
+<div class="mb-5">
+<p class="text-gray-700">
+                    La page d&#39;ouverture du processus est conçue pour capturer toutes les informations initiales essentielles, garantissant ainsi une base solide pour le suivi et la gestion ultérieure.
+                </p>
+</div>
+<!-- Form Fields Visualization -->
+<div class="grid grid-cols-3 gap-5">
+<!-- Left Column -->
+<div class="space-y-4">
+<!-- Title Field -->
+<div class="form-field p-4">
+<div class="flex items-center mb-2">
+<div class="field-icon mr-3">
+<i class="fas fa-heading text-xl"></i>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-gray-800">Título do Processo</h3>
+<p class="text-sm text-gray-500">Champ de texte libre</p>
+</div>
+</div>
+<p class="text-xs text-gray-500">Nom ou sujet principal du processus</p>
+</div>
+<!-- Description Field -->
+<div class="form-field p-4">
+<div class="flex items-center mb-2">
+<div class="field-icon mr-3">
+<i class="fas fa-align-left text-xl"></i>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-gray-800">Descrição Breve</h3>
+<p class="text-sm text-gray-500">Zone de texte</p>
+</div>
+</div>
+<p class="text-xs text-gray-500">Description concise du processus et de son objectif</p>
+</div>
+<!-- Opening Date -->
+<div class="form-field p-4">
+<div class="flex items-center mb-2">
+<div class="field-icon mr-3">
+<i class="far fa-calendar-alt text-xl"></i>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-gray-800">Data de Abertura</h3>
+<p class="text-sm text-gray-500">Sélecteur de date</p>
+</div>
+</div>
+<p class="text-xs text-gray-500">Date de création du processus</p>
+</div>
+</div>
+<!-- Middle Column -->
+<div class="space-y-4">
+<!-- Responsible Field -->
+<div class="form-field p-4">
+<div class="flex items-center mb-2">
+<div class="field-icon mr-3">
+<i class="fas fa-user text-xl"></i>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-gray-800">Responsável</h3>
+<p class="text-sm text-gray-500">Champ de sélection</p>
+</div>
+</div>
+<p class="text-xs text-gray-500">Personne ou équipe en charge du processus</p>
+</div>
+<!-- Priority Field -->
+<div class="form-field p-4">
+<div class="flex items-center mb-2">
+<div class="field-icon mr-3">
+<i class="fas fa-sort-amount-up text-xl"></i>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-gray-800">Prioridade</h3>
+<p class="text-sm text-gray-500">Menu déroulant</p>
+</div>
+</div>
+<p class="text-xs text-gray-500">Niveau de priorité (Baixa, Média, Alta, Urgente)</p>
+</div>
+<!-- Department Field -->
+<div class="form-field p-4">
+<div class="flex items-center mb-2">
+<div class="field-icon mr-3">
+<i class="fas fa-building text-xl"></i>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-gray-800">Departamento/Área</h3>
+<p class="text-sm text-gray-500">Champ de sélection</p>
+</div>
+</div>
+<p class="text-xs text-gray-500">Département ou zone spécifique de l&#39;organisation</p>
+</div>
+</div>
+<!-- Right Column -->
+<div class="space-y-4">
+<!-- Client Field -->
+<div class="form-field p-4">
+<div class="flex items-center mb-2">
+<div class="field-icon mr-3">
+<i class="fas fa-handshake text-xl"></i>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-gray-800">Cliente/Parte Interessada</h3>
+<p class="text-sm text-gray-500">Champ de texte</p>
+</div>
+</div>
+<p class="text-xs text-gray-500">Client ou parties prenantes principales</p>
+</div>
+<!-- Deadline Field -->
+<div class="form-field p-4">
+<div class="flex items-center mb-2">
+<div class="field-icon mr-3">
+<i class="far fa-calendar-check text-xl"></i>
+</div>
+<div class="flex items-center">
+<div>
+<h3 class="text-lg font-semibold text-gray-800">Data Limite</h3>
+<p class="text-sm text-gray-500">Sélecteur de date</p>
+</div>
+<span class="optional-badge ml-2">Opcional</span>
+</div>
+</div>
+<p class="text-xs text-gray-500">Date d&#39;achèvement prévue</p>
+</div>
+<!-- Initial Observations -->
+<div class="form-field p-4">
+<div class="flex items-center mb-2">
+<div class="field-icon mr-3">
+<i class="fas fa-comment-alt text-xl"></i>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-gray-800">Observações Iniciais</h3>
+<p class="text-sm text-gray-500">Zone de texte</p>
+</div>
+</div>
+<p class="text-xs text-gray-500">Observations ou instructions initiales pertinentes</p>
+</div>
+</div>
+</div>
+<!-- Summary Note -->
+<div class="mt-6 bg-blue-50 p-4 rounded-lg border border-blue-200">
+<div class="flex items-start">
+<i class="fas fa-info-circle text-blue-500 mt-1 mr-3"></i>
+<p class="text-sm text-gray-700">
+<span class="font-semibold">Note:</span> Cette page d&#39;ouverture capture toutes les informations initiales essentielles, garantissant ainsi une base solide pour le suivi et la gestion ultérieure du processus.
+                    </p>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="absolute bottom-0 left-0 right-0 bg-gray-100 p-3 flex justify-between items-center">
+<div class="text-sm text-gray-500">Outil de Gestion de Processus</div>
+<div class="text-sm text-gray-500">Page 3 de 9</div>
+</div>
+</div>
+
+</body></html>

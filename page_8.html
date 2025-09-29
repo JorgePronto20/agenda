@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fonctionnalité de Filtrage</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script><style>
+        body {width: 1280px; min-height: 720px; overflow: hidden; font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;}
+        .slide {
+            width: 1280px;
+            min-height: 720px;
+            position: relative;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ed 100%);
+            
+        }
+        .header {
+            background-color: #2c7a7b;
+            color: white;
+            padding: 20px 40px;
+        }
+        .content {
+            padding: 20px 40px;
+        }
+        .state-pill {
+            border-radius: 20px;
+            padding: 8px 16px;
+            display: inline-flex;
+            align-items: center;
+            margin: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .state-pill:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        .filter-flow {
+            position: relative;
+            height: 200px;
+        }
+        .filter-arrow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            color: #2c7a7b;
+        }
+        .benefit-card {
+            background-color: white;
+            border-left: 4px solid #2c7a7b;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .benefit-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+    
+html {
+    overflow: hidden;
+}</style>
+</head>
+<body>
+<div class="slide" style=" overflow: hidden;">
+<!-- Header -->
+<div class="header flex justify-between items-center">
+<h1 class="text-3xl font-bold">Fonctionnalité de Filtrage</h1>
+<div class="text-sm">Outil de Gestion de Processus</div>
+</div>
+<!-- Main Content -->
+<div class="content grid grid-cols-12 gap-4">
+<!-- Left Column - Description -->
+<div class="col-span-5">
+<div class="mb-4">
+<h2 class="text-2xl font-bold text-gray-700 mb-2">Principale fonctionnalité</h2>
+<p class="text-gray-600 mb-4">
+                        La page principale de la plateforme offre une fonction de filtrage robuste permettant aux utilisateurs de trier et d&#39;afficher les processus en fonction de critères spécifiques.
+                    </p>
+<p class="text-gray-600">
+                        Le filtrage par état du processus est une fonctionnalité clé, permettant aux opérateurs de visualiser rapidement les processus qui nécessitent leur attention.
+                    </p>
+</div>
+<div>
+<h2 class="text-xl font-bold text-gray-700 mb-3">Critères de filtrage</h2>
+<div class="mb-3">
+<div class="flex items-center">
+<i class="fas fa-filter text-green-600 mr-2"></i>
+<p class="font-semibold">État du processus</p>
+</div>
+<p class="text-sm text-gray-500 ml-6">
+                            Annulé, Conclu, En cours, Suspendu
+                        </p>
+</div>
+<div class="mb-3">
+<div class="flex items-center">
+<i class="fas fa-user text-green-600 mr-2"></i>
+<p class="font-semibold">Responsable</p>
+</div>
+<p class="text-sm text-gray-500 ml-6">
+                            Filtre par opérateur assigné
+                        </p>
+</div>
+<div class="mb-3">
+<div class="flex items-center">
+<i class="fas fa-calendar-alt text-green-600 mr-2"></i>
+<p class="font-semibold">Période</p>
+</div>
+<p class="text-sm text-gray-500 ml-6">
+                            Date d&#39;ouverture, date limite
+                        </p>
+</div>
+<div>
+<div class="flex items-center">
+<i class="fas fa-search text-green-600 mr-2"></i>
+<p class="font-semibold">Autres critères</p>
+</div>
+<p class="text-sm text-gray-500 ml-6">
+                            Titre, description, priorité
+                        </p>
+</div>
+</div>
+</div>
+<!-- Right Column - Visual and Benefits -->
+<div class="col-span-7">
+<!-- Filter Flow Visualization -->
+<div class="filter-flow bg-white rounded-lg shadow-md p-4 mb-6 relative">
+<h3 class="text-lg font-bold text-gray-700 mb-2">Interface de filtrage intuitive</h3>
+<div class="flex justify-between items-center h-48">
+<div class="w-1/4 bg-gray-100 rounded-lg p-3 text-center">
+<i class="fas fa-list text-2xl text-gray-600 mb-2"></i>
+<p class="text-sm font-semibold">Liste des processus</p>
+</div>
+<div class="w-1/4 bg-gray-100 rounded-lg p-3 text-center">
+<i class="fas fa-filter text-2xl text-orange-500 mb-2"></i>
+<p class="text-sm font-semibold">Critères de filtrage</p>
+</div>
+<div class="w-1/4 bg-gray-100 rounded-lg p-3 text-center">
+<i class="fas fa-tasks text-2xl text-green-600 mb-2"></i>
+<p class="text-sm font-semibold">Résultats filtrés</p>
+</div>
+</div>
+<!-- Arrows -->
+<i class="fas fa-long-arrow-alt-right filter-arrow" style="top: 30%; left: 25%;"></i>
+<i class="fas fa-long-arrow-alt-right filter-arrow" style="top: 30%; left: 75%;"></i>
+</div>
+<!-- Process States Filter -->
+<div class="bg-white rounded-lg shadow-md p-4 mb-6">
+<h3 class="text-lg font-bold text-gray-700 mb-3">Filtrage par état du processus</h3>
+<div class="flex flex-wrap">
+<div class="state-pill bg-red-100 text-red-700">
+<i class="fas fa-times-circle mr-2"></i> Annulé
+                        </div>
+<div class="state-pill bg-green-100 text-green-700">
+<i class="fas fa-check-circle mr-2"></i> Conclu
+                        </div>
+<div class="state-pill bg-blue-100 text-blue-700">
+<i class="fas fa-spinner mr-2"></i> En cours
+                        </div>
+<div class="state-pill bg-yellow-100 text-yellow-700">
+<i class="fas fa-pause-circle mr-2"></i> Suspendu
+                        </div>
+</div>
+<div class="mt-4 text-sm text-gray-500 italic text-center">
+                        Sélectionnez un ou plusieurs états pour filtrer la liste des processus
+                    </div>
+</div>
+<!-- Benefits -->
+<div class="grid grid-cols-2 gap-4">
+<div class="benefit-card p-3">
+<div class="flex items-center mb-1">
+<i class="fas fa-tachometer-alt text-xl text-green-600 mr-2"></i>
+<h3 class="text-md font-semibold">Amélioration de l&#39;efficacité</h3>
+</div>
+<p class="text-sm text-gray-600">
+                            Focus sur les processus qui nécessitent votre attention
+                        </p>
+</div>
+<div class="benefit-card p-3">
+<div class="flex items-center mb-1">
+<i class="fas fa-eye text-xl text-green-600 mr-2"></i>
+<h3 class="text-md font-semibold">Vue d&#39;ensemble</h3>
+</div>
+<p class="text-sm text-gray-600">
+                            Visualiser la distribution des processus par statut
+                        </p>
+</div>
+<div class="benefit-card p-3">
+<div class="flex items-center mb-1">
+<i class="fas fa-exchange-alt text-xl text-green-600 mr-2"></i>
+<h3 class="text-md font-semibold">Facilité d&#39;utilisation</h3>
+</div>
+<p class="text-sm text-gray-600">
+                            Interface intuitive avec options claires
+                        </p>
+</div>
+<div class="benefit-card p-3">
+<div class="flex items-center mb-1">
+<i class="fas fa-sync-alt text-xl text-green-600 mr-2"></i>
+<h3 class="text-md font-semibold">Mise à jour dynamique</h3>
+</div>
+<p class="text-sm text-gray-600">
+                            Affichage instantané des résultats du filtrage
+                        </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="absolute bottom-0 left-0 right-0 bg-gray-100 p-3 flex justify-between items-center">
+<div class="text-sm text-gray-500">Outil de Gestion de Processus</div>
+<div class="text-sm text-gray-500">Page 8 de 9</div>
+</div>
+</div>
+
+</body></html>
